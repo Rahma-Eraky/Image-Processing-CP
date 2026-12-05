@@ -7,21 +7,23 @@
 
 using namespace std;
 
-class Image {
+class Image
+{
 private:
     int width, height, maxVal, channels;
     vector<vector<vector<int>>> data;
 
 public:
-
-    Image() {
+    Image()
+    {
         width = 0;
         height = 0;
         maxVal = 255;
         channels = 3;
     }
 
-    Image(int w, int h, int ch = 3) {
+    Image(int w, int h, int ch = 3)
+    {
         width = w;
         height = h;
         maxVal = 255;
@@ -33,33 +35,41 @@ public:
     int getHeight() const { return height; }
     int getChannels() const { return channels; }
 
-    void setChannels(int ch) {
+    void setChannels(int ch)
+    {
         channels = ch;
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
                 data[y][x].resize(channels, 0);
             }
         }
     }
 
-    int& operator()(int y, int x, int channel) {
+    int &operator()(int y, int x, int channel)
+    {
         return data[y][x][channel];
     }
 
-    const int& operator()(int y, int x, int channel) const {
+    const int &operator()(int y, int x, int channel) const
+    {
         return data[y][x][channel];
     }
 
-    bool loadPPM(const string& filename) {
+    bool loadPPM(const string &filename)
+    {
         ifstream file(filename);
-        if (!file.is_open()) {
+        if (!file.is_open())
+        {
             cerr << "Error: Could not open file " << filename << endl;
             return false;
         }
 
         string format;
         file >> format;
-        if (format != "P3") {
+        if (format != "P3")
+        {
             cerr << "Error: Only P3 PPM format is supported" << endl;
             return false;
         }
@@ -68,9 +78,12 @@ public:
         channels = 3;
         data.resize(height, vector<vector<int>>(width, vector<int>(channels, 0)));
 
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
-                for (int c = 0; c < channels; c++) {
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                for (int c = 0; c < channels; c++)
+                {
                     file >> data[y][x][c];
                 }
             }
@@ -80,24 +93,34 @@ public:
         return true;
     }
 
-    bool savePPM(const string& filename) const {
+    bool savePPM(const string &filename) const
+    {
         ofstream file(filename);
-        if (!file.is_open()) {
+        if (!file.is_open())
+        {
             cerr << "Error: Could not create file " << filename << endl;
             return false;
         }
 
-        file << "P3\n" << width << " " << height << "\n" << maxVal << "\n";
+        file << "P3\n"
+             << width << " " << height << "\n"
+             << maxVal << "\n";
 
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
-                if (channels == 1) {
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                if (channels == 1)
+                {
 
                     int gray = data[y][x][0];
                     file << gray << " " << gray << " " << gray << " ";
-                } else {
+                }
+                else
+                {
 
-                    for (int c = 0; c < 3; c++) {
+                    for (int c = 0; c < 3; c++)
+                    {
                         file << data[y][x][c] << " ";
                     }
                 }
@@ -109,14 +132,19 @@ public:
         return true;
     }
 
-    void print() const {
+    void print() const
+    {
         cout << "Image " << width << "x" << height << " (" << channels << " channels):\n";
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
                 cout << "(";
-                for (int c = 0; c < channels; c++) {
+                for (int c = 0; c < channels; c++)
+                {
                     cout << data[y][x][c];
-                    if (c < channels - 1) cout << ",";
+                    if (c < channels - 1)
+                        cout << ",";
                 }
                 cout << ") ";
             }
@@ -127,7 +155,8 @@ public:
 
 // --- START: MEMBER 1 (convertToGrayscale) ---
 
-Image convertToGrayscale(const Image& input) {
+Image convertToGrayscale(const Image &input)
+{
     int height = input.getHeight();
     int width = input.getWidth();
     Image output(width, height, 1);
@@ -138,7 +167,8 @@ Image convertToGrayscale(const Image& input) {
 
 // --- START: MEMBER 2 (flipHorizontal) ---
 
-Image flipHorizontal(const Image& input) {
+Image flipHorizontal(const Image &input)
+{
     int height = input.getHeight();
     int width = input.getWidth();
     int channels = input.getChannels();
@@ -150,7 +180,8 @@ Image flipHorizontal(const Image& input) {
 
 // --- START: MEMBER 3 (flipVertical) ---
 
-Image flipVertical(const Image& input) {
+Image flipVertical(const Image &input)
+{
     int height = input.getHeight();
     int width = input.getWidth();
     int channels = input.getChannels();
@@ -162,11 +193,24 @@ Image flipVertical(const Image& input) {
 
 // --- START: MEMBER 4 (adjustBrightness) ---
 
-Image adjustBrightness(const Image& input, int value) {
+Image adjustBrightness(const Image &input, int value)
+{
     int height = input.getHeight();
     int width = input.getWidth();
     int channels = input.getChannels();
     Image output(width, height, channels);
+
+    for (int y = 0; y < height; y++)
+    {
+        for (int x = 0; x < width; x++)
+        {
+            for (int c = 0; c < channels; c++)
+            {
+                int newValue = input(y, x, c) + value;
+                output(y, x, c) = max(0, min(255, newValue));
+            }
+        }
+    }
 
     return output;
 }
@@ -174,7 +218,8 @@ Image adjustBrightness(const Image& input, int value) {
 
 // --- START: MEMBER 5 (adjustContrast) ---
 
-Image adjustContrast(const Image& input, float factor) {
+Image adjustContrast(const Image &input, float factor)
+{
     int height = input.getHeight();
     int width = input.getWidth();
     int channels = input.getChannels();
@@ -186,7 +231,8 @@ Image adjustContrast(const Image& input, float factor) {
 
 // --- START: MEMBER 6 (applyBlur) ---
 
-Image applyBlur(const Image& input) {
+Image applyBlur(const Image &input)
+{
     int height = input.getHeight();
     int width = input.getWidth();
     int channels = input.getChannels();
@@ -198,38 +244,83 @@ Image applyBlur(const Image& input) {
 
 // --- START: MEMBER 4 (rotate90) ---
 
-Image rotate90(const Image& input) {
+Image rotate90(const Image &input)
+{
     int height = input.getHeight();
     int width = input.getWidth();
     int channels = input.getChannels();
     Image output(height, width, channels);
 
+    for (int y = 0; y < height; y++)
+    {
+        for (int x = 0; x < width; x++)
+        {
+            for (int c = 0; c < channels; c++)
+            {
+                output(x, height - 1 - y, c) = input(y, x, c);
+            }
+        }
+    }
+
     return output;
 }
 // --- END: MEMBER 4 (rotate90) ---
 
-void createTestImage(const string& filename) {
+void createTestImage(const string &filename)
+{
     Image img(4, 4);
 
-    img(0, 0, 0) = 255; img(0, 0, 1) = 0;   img(0, 0, 2) = 0;
-    img(0, 1, 0) = 0;   img(0, 1, 1) = 255; img(0, 1, 2) = 0;
-    img(0, 2, 0) = 0;   img(0, 2, 1) = 0;   img(0, 2, 2) = 255;
-    img(0, 3, 0) = 255; img(0, 3, 1) = 255; img(0, 3, 2) = 255;
+    img(0, 0, 0) = 255;
+    img(0, 0, 1) = 0;
+    img(0, 0, 2) = 0;
+    img(0, 1, 0) = 0;
+    img(0, 1, 1) = 255;
+    img(0, 1, 2) = 0;
+    img(0, 2, 0) = 0;
+    img(0, 2, 1) = 0;
+    img(0, 2, 2) = 255;
+    img(0, 3, 0) = 255;
+    img(0, 3, 1) = 255;
+    img(0, 3, 2) = 255;
 
-    img(1, 0, 0) = 255; img(1, 0, 1) = 255; img(1, 0, 2) = 0;
-    img(1, 1, 0) = 255; img(1, 1, 1) = 0;   img(1, 1, 2) = 255;
-    img(1, 2, 0) = 0;   img(1, 2, 1) = 255; img(1, 2, 2) = 255;
-    img(1, 3, 0) = 128; img(1, 3, 1) = 128; img(1, 3, 2) = 128;
+    img(1, 0, 0) = 255;
+    img(1, 0, 1) = 255;
+    img(1, 0, 2) = 0;
+    img(1, 1, 0) = 255;
+    img(1, 1, 1) = 0;
+    img(1, 1, 2) = 255;
+    img(1, 2, 0) = 0;
+    img(1, 2, 1) = 255;
+    img(1, 2, 2) = 255;
+    img(1, 3, 0) = 128;
+    img(1, 3, 1) = 128;
+    img(1, 3, 2) = 128;
 
-    img(2, 0, 0) = 255; img(2, 0, 1) = 128; img(2, 0, 2) = 0;
-    img(2, 1, 0) = 128; img(2, 1, 1) = 255; img(2, 1, 2) = 0;
-    img(2, 2, 0) = 128; img(2, 2, 1) = 0;   img(2, 2, 2) = 255;
-    img(2, 3, 0) = 255; img(2, 3, 1) = 128; img(2, 3, 2) = 128;
+    img(2, 0, 0) = 255;
+    img(2, 0, 1) = 128;
+    img(2, 0, 2) = 0;
+    img(2, 1, 0) = 128;
+    img(2, 1, 1) = 255;
+    img(2, 1, 2) = 0;
+    img(2, 2, 0) = 128;
+    img(2, 2, 1) = 0;
+    img(2, 2, 2) = 255;
+    img(2, 3, 0) = 255;
+    img(2, 3, 1) = 128;
+    img(2, 3, 2) = 128;
 
-    img(3, 0, 0) = 128; img(3, 0, 1) = 255; img(3, 0, 2) = 128;
-    img(3, 1, 0) = 128; img(3, 1, 1) = 128; img(3, 1, 2) = 255;
-    img(3, 2, 0) = 255; img(3, 2, 1) = 255; img(3, 2, 2) = 128;
-    img(3, 3, 0) = 0;   img(3, 3, 1) = 0;   img(3, 3, 2) = 0;
+    img(3, 0, 0) = 128;
+    img(3, 0, 1) = 255;
+    img(3, 0, 2) = 128;
+    img(3, 1, 0) = 128;
+    img(3, 1, 1) = 128;
+    img(3, 1, 2) = 255;
+    img(3, 2, 0) = 255;
+    img(3, 2, 1) = 255;
+    img(3, 2, 2) = 128;
+    img(3, 3, 0) = 0;
+    img(3, 3, 1) = 0;
+    img(3, 3, 2) = 0;
 
     img.savePPM(filename);
     cout << "Created 4x4 test image: " << filename << endl;
@@ -238,20 +329,22 @@ void createTestImage(const string& filename) {
     img.print();
 }
 
-int main() {
+int main()
+{
     cout << "Image Processing with Matrices - Student Project\n";
     cout << "================================================\n\n";
 
     createTestImage("test_image.ppm");
 
     Image input;
-    if (!input.loadPPM("test_image.ppm")) {
+    if (!input.loadPPM("test_image.ppm"))
+    {
         cerr << "Failed to load image. Exiting.\n";
         return 1;
     }
 
     cout << "\nImage loaded successfully. Dimensions: "
-              << input.getWidth() << "x" << input.getHeight() << "\n\n";
+         << input.getWidth() << "x" << input.getHeight() << "\n\n";
 
     cout << "Applying image transformations...\n";
 
@@ -310,3 +403,4 @@ int main() {
 
     return 0;
 }
+
