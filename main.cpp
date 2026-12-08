@@ -156,6 +156,15 @@ Image flipVertical(const Image& input) {
     int channels = input.getChannels();
     Image output(width, height, channels);
 
+    // Row y of the output is row (height - 1 - y) of the input.
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++) {
+            for (int c = 0; c < channels; c++) {
+                output(y, x, c) = input(height - 1 - y, x, c);
+            }
+        }
+    }
+
     return output;
 }
 // --- END: MEMBER 3 (flipVertical) ---
