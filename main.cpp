@@ -155,11 +155,19 @@ public:
 
 // --- START: MEMBER 1 (convertToGrayscale) ---
 
-Image convertToGrayscale(const Image &input)
-{
+Image convertToGrayscale(const Image& input) {
     int height = input.getHeight();
     int width = input.getWidth();
     Image output(width, height, 1);
+
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++) {
+            int r = input(y, x, 0);
+            int g = input(y, x, 1);
+            int b = input(y, x, 2);
+            output(y, x, 0) = (int)(0.299 * r + 0.587 * g + 0.114 * b);
+        }
+    }
 
     return output;
 }
