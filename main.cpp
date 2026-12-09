@@ -192,6 +192,22 @@ Image applyBlur(const Image& input) {
     int channels = input.getChannels();
     Image output(width, height, channels);
 
+
+    for(int row = 1; row<height-1; row++){      //row represents y
+        for(int col = 1; col<width-1; col++){   //col represents x
+            for(int c = 0; c<channels; c++){
+                int sum = 0;
+                for(int ky = -1; ky<2; ky++)
+                {
+                    for(int kx = -1; kx<2; kx++)
+                    {
+                        sum += input(row+ky,col+kx,c);
+                    }
+                }
+                output(row,col,c) = sum/9;
+            }
+        }
+    }
     return output;
 }
 // --- END: MEMBER 6 (applyBlur) ---
