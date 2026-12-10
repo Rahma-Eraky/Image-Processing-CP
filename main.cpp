@@ -175,17 +175,6 @@ Image convertToGrayscale(const Image& input) {
 
 // --- START: MEMBER 2 (flipHorizontal) ---
 
-Image flipHorizontal(const Image &input)
-{
-    int height = input.getHeight();
-    int width = input.getWidth();
-    int channels = input.getChannels();
-    Image output(width, height, channels);
-
-    return output;
-}
-// --- END: MEMBER 2 (flipHorizontal) ---
-
 Image flipHorizontal(const Image& input) {
     int height = input.getHeight();
     int width = input.getWidth();
@@ -204,6 +193,8 @@ Image flipHorizontal(const Image& input) {
 
     return output;
 }
+// --- END: MEMBER 2 (flipHorizontal) ---
+
 
 // --- START: MEMBER 3 (flipVertical) ---
 
