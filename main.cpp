@@ -186,6 +186,25 @@ Image flipHorizontal(const Image &input)
 }
 // --- END: MEMBER 2 (flipHorizontal) ---
 
+Image flipHorizontal(const Image& input) {
+    int height = input.getHeight();
+    int width = input.getWidth();
+    int channels = input.getChannels();
+
+    Image output(width, height, channels);
+
+    // Flip image horizontally
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++) {
+            for (int c = 0; c < channels; c++) {
+                output(y, width - 1 - x, c) = input(y, x, c);
+            }
+        }
+    }
+
+    return output;
+}
+
 // --- START: MEMBER 3 (flipVertical) ---
 
 Image flipVertical(const Image &input)
